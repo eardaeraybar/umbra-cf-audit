@@ -1,0 +1,14 @@
+# Builds
+/dist/
+/umbra
+/.umbra.new
+*.exe
+
+# Local data: never commit
+config.json
+*.jsonl
+*.csv
+*.pdf
+.env*
+
+.DS_Store

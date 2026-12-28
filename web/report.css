@@ -1,0 +1,114 @@
+/* Umbra printable report. A4, designed for "Save as PDF". Same design as the console (Gnomon, day
+   colours; see app.css): paper is always in daylight, only the desk around it follows the night mode. */
+@page { size: A4; margin: 18mm 16mm 18mm 16mm;
+  @bottom-left { content: "Umbra · Cloudflare security posture assessment · Confidential"; font: 8pt "Instrument Sans", "Segoe UI", sans-serif; color: #5f6a7f; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Instrument Sans", "Segoe UI", sans-serif; color: #5f6a7f; }
+}
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+:root { --t: #1a2236; --t2: #4b566c; --t3: #5f6a7f; --line: #d3d8df; --line-2: #b4bcc8; --soft: #eff1f4; --desk: #dfe3e8;
+  --critical: #c22f1d; --high: #dd7a2c; --medium: #d6ad3a; --low: #8492a9;
+  --font: "Instrument Sans", "Segoe UI", system-ui, sans-serif; --display: "Jost", "Century Gothic", "Segoe UI", sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, "SF Mono", Menlo, monospace; color-scheme: light; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; }
+body { background: #bcc4d0; color: var(--t); font: 10pt/1.5 var(--font); }
+code, .mono { font: 8.5pt var(--mono); }
+.muted { color: var(--t2); }
+.grow { flex: 1; }
+
+.toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 14px; padding: 12px 24px; background: var(--desk); font-size: 13.5px; box-shadow: 0 1px var(--line-2); }
+.toolbar b { font: 500 21px/1.2 var(--display); }
+.toolbar button { font: inherit; padding: 8px 14px; border-radius: 3px; border: 0; background: #1a2236; color: #fff; font-weight: 500; cursor: pointer; }
+.toolbar button:hover { background: #2c3857; } .toolbar button:disabled { opacity: .5; }
+.toolbar button:focus-visible { outline: 2px solid #2f4a8c; outline-offset: 2px; }
+/* On screen every part is a sheet of its own */
+main { width: 210mm; max-width: 100%; margin: 28px auto 60px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+main > section { background: #fff; padding: 18mm 16mm; box-shadow: 2px 2px 3px rgba(52, 68, 105, .16), 16px 20px 34px -10px rgba(52, 68, 105, .35); }
+
+/* cover */
+main > .cover { height: 296.9mm; display: flex; flex-direction: column; background: var(--desk); }
+.cover .brand { font: 500 17pt/1.2 var(--display); }
+.cover .kicker { margin-top: 16mm; font-size: 11pt; color: var(--t2); }
+.cover h1 { font: 400 34pt/1.1 var(--display); letter-spacing: -.01em; margin: 2mm 0 3mm; overflow-wrap: anywhere; }
+.cover .sub { font-size: 12pt; color: var(--t2); }
+.cover .count { margin-top: auto; display: flex; align-items: baseline; gap: 5mm; font: 400 20pt/1 var(--display); } .cover .count b { font-size: 120pt; font-weight: 300; line-height: .8; letter-spacing: -.04em; margin-left: -1.5mm; }
+.cover .bysev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin-top: 13mm; } .cover .bysev div { border-bottom: 1.4mm solid var(--c); padding-bottom: 2.5mm; font-size: 11pt; color: var(--t2); text-transform: capitalize; }
+.cover .bysev b { display: block; font: 400 30pt/1.1 var(--display); color: var(--t); }
+.cover .bysev .critical { --c: var(--critical); } .cover .bysev .high { --c: var(--high); } .cover .bysev .medium { --c: var(--medium); } .cover .bysev .low { --c: var(--low); }
+.cover .byarea { columns: 3; column-gap: 6mm; margin-top: 10mm; font-size: 10.5pt; } .cover .byarea div { display: flex; justify-content: space-between; align-items: baseline; break-inside: avoid; border-bottom: 1px solid var(--line-2); padding: 1.4mm 0; }
+.cover .byarea b { font: 500 13pt/1.3 var(--display); } .cover .byarea .zero, .cover .byarea .zero b { color: var(--t3); }
+.cover .meta { margin-top: 18mm; display: grid; grid-template-columns: 38mm 1fr; gap: 1.2mm 6mm; font-size: 9.5pt; }
+.cover .meta .k { color: var(--t2); }
+.cover .note { margin-top: 5mm; font-size: 8.5pt; color: var(--t2); }
+
+section.chapter { break-before: page; }
+h2 { font: 500 19pt/1.2 var(--display); margin: 0 0 4mm; }
+h3 { font: 500 12.5pt/1.3 var(--display); margin: 6mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 3mm; }
+
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm 6mm; margin: 6mm 0 7mm; }
+.kpi { break-inside: avoid; }
+.kpi b { display: block; font: 400 25pt/1.1 var(--display); }
+.kpi.crit b { color: var(--critical); }
+.kpi .l { display: block; font-weight: 600; font-size: 9.5pt; }
+.kpi .s { font-size: 8.5pt; color: var(--t2); }
+
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; }
+thead { display: table-header-group; }
+th { text-align: left; font-weight: 500; color: var(--t2); border-bottom: 1pt solid var(--line-2); padding: 1.6mm 2mm; white-space: nowrap; }
+td { border-bottom: 1px solid var(--line); padding: 1.6mm 2mm; vertical-align: top; }
+:is(th, td):first-child { padding-left: 0; } :is(th, td):last-child { padding-right: 0; }
+tr { break-inside: avoid; }
+.keep { break-inside: avoid; }
+.flow h2 { break-after: avoid; }
+td.nowrap { white-space: nowrap; } td.mono { font: inherit; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td .sub { color: var(--t2); font-size: 8pt; }
+
+.sev { display: inline-flex; align-items: center; gap: 1.6mm; white-space: nowrap; text-transform: capitalize; }
+.sev::before { content: ""; width: 1.2mm; height: 3.2mm; background: var(--low); }
+.sev.critical::before { background: var(--critical); } .sev.high::before { background: var(--high); } .sev.medium::before { background: var(--medium); }
+.sevs { display: flex; flex-wrap: wrap; gap: 1mm 2.2mm; }
+.tag { display: inline-block; font-size: 8pt; font-weight: 500; padding: .3mm 1.8mm; border-radius: .8mm; white-space: nowrap; }
+.tag.bad { background: #f3d8d2; color: #8f2013; } .tag.warn { background: #f3e6c4; color: #6b4d08; } .tag.ok { background: #d5e6dd; color: #1f5640; } .tag.mute { background: #e1e5ea; color: #4b566c; } .tag.new { background: #d6def0; color: #263f7c; }
+
+.finding { background: var(--soft); border-radius: .8mm; padding: 4mm 5mm; margin: 0 0 4mm; break-inside: avoid-page; }
+/* Long findings may run over the page, between two entries of the evidence */
+.finding.long { break-inside: auto; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.finding :is(.hd, .meta, .ctlline) { break-after: avoid; } .finding :is(.occ, .fix, .lbl + div) { break-inside: avoid; }
+.finding .hd { display: flex; align-items: baseline; gap: 3mm; }
+.finding .id { font-size: 9pt; color: var(--t3); white-space: nowrap; }
+.finding .tt { font: 500 13pt/1.25 var(--display); }
+.finding .meta { display: flex; gap: 4mm; color: var(--t2); font-size: 8.5pt; margin: 1mm 0; }
+.finding .lbl { font-size: 9pt; font-weight: 600; margin: 3mm 0 .6mm; break-after: avoid; }
+.occ { border-top: 1px solid var(--line); padding: 1.6mm 0; } .lbl + .occ { border-top: 0; }
+.occ .on { font-weight: 600; }
+.occ ul { margin: 1mm 0 0; padding-left: 5mm; font: 8pt/1.45 var(--mono); }
+.occ li { word-break: break-word; }
+.occ .audit { font-size: 8.5pt; color: var(--t2); margin-top: 1mm; }
+.occ .zl { margin-top: 1mm; color: var(--t2); font-size: 9pt; }
+.fix { background: #dcebe3; border-radius: .8mm; padding: 2.4mm 3mm; }
+.since, .ctlline { font-size: 8.5pt; color: var(--t2); }
+
+.sevhead { font: 500 14pt/1.3 var(--display); margin: 7mm 0 3mm; display: flex; align-items: center; gap: 2mm; break-after: avoid; }
+.flow > p.muted { break-after: avoid; break-inside: avoid; }
+table.fixed { table-layout: fixed; }
+table.fixed .tag { white-space: normal; }
+td { overflow-wrap: break-word; }
+td code { overflow-wrap: anywhere; word-break: break-word; }
+
+@media screen {
+  :root[data-theme="dark"] { scrollbar-color: #48546d #141925; }
+  :root[data-theme="dark"] body { background: #141925; } :root[data-theme="dark"] main > section { box-shadow: 16px 20px 34px -10px rgba(3, 5, 10, .8); }
+  :root[data-theme="dark"] .toolbar { background: #141925; color: #e4e8f0; box-shadow: 0 1px #48546d; }
+  :root[data-theme="dark"] .toolbar button { background: #e4e8f0; color: #141925; } :root[data-theme="dark"] .toolbar button:hover { background: #fff; }
+}
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  main { display: block; width: auto; margin: 0; max-width: none; }
+  main > section { padding: 0; box-shadow: none; }
+  main > .cover { width: 211mm; padding: 20mm 17mm 16mm 16mm; } /* 1 mm over, so no white edge is left */
+  main > .flow { margin-top: 12mm; }
+}

@@ -1,0 +1,20 @@
+{
+  "listen": "127.0.0.1",
+  "port": 8766,
+  "open_browser": true,
+  "activity_log": "activity.jsonl",
+  "history_log": "history.jsonl",
+  "scan_interval": 0,
+  "cloudflare": {
+    "token_store": "cloudflare",
+    "ip_version": "",
+    "accounts": [],
+    "zones": [],
+    "exclude_zones": []
+  },
+  "checks": {
+    "resolve_dns": true,
+    "origin_probe": false,
+    "company_domains": []
+  }
+}
